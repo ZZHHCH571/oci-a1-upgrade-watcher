@@ -1,0 +1,16 @@
+[Unit]
+Description=OCI Upgrade Watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/oci-upgrade
+EnvironmentFile=/home/ubuntu/oci-upgrade/.env
+ExecStart=/home/ubuntu/oci-upgrade/.venv/bin/python -u /home/ubuntu/oci-upgrade/upgrade_oci.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
